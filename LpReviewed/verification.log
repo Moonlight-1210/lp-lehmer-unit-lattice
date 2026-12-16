@@ -1,0 +1,246 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+RadialSquare.lean 8e5d224399bb1660c732c11cc8a75e860a06978cf7407a3d5e6ef753beff63e5
+'Frontier.radial_square_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_four_of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_fourth_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialHankel.lean f53b8df6ebd172467b6ab852b648062112dd74304ca61b00e99586795d4f02c1
+'Frontier.radial_hankel_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialRoot.lean 82c5429df90f4ac21405148700f3abe4f8d851d15c3e51d9161ec5080c3f995e
+'Frontier.radial_sqrt_one_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sqrt_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sqrt_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialNonsquare.lean a204abcbbdc07ffb20b26f94dd773d6a3e778b8b62e5000d60ba469964402753
+'Frontier.radial_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialMoment.lean 411c2f08733fef1020f2ad206585c19b6629f19244f4067fb1962d7a8e5fe73f
+'Frontier.radial_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_abs_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_outer_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialRational.lean 8048236a714e2c6303adb9e4c22ff8fa304ed3ae4b42b43b1bff35b2d0554d2e
+'Frontier.radial_hankel_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSlit.lean b87662be2f695cba999777718980a1c554a933fe7476ea3eddbda4ad87c07c5f
+'Frontier.radial_slit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_slit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_slit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_slit_sum_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialJoin.lean 1cdae52bb888c0538b9f40ab0f9b89cd9e35e3d5f91f22e2a5506124a5cfc7c9
+'Frontier.radial_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialOrbit.lean 21249dd8e09f1a09457c2f10792e6c77d7b238f6f8f4aeaade9d145390749a43
+'Frontier.radial_orbit_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_orbit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialTower.lean 7eff0e0b0c11a39757e1b65beff65915458811797d45f90d6e30c1bcd3b6ac26
+'Frontier.radial_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_square_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_drop_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialGrowth.lean a02dfd8c23353f33c469cddb66bbaba8009b4cf62396eddd88688e7ad70e1994
+'Frontier.radial_factorial_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_rational_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_det_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_det_change_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_growth_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_hankel_growth_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialRelative.lean 7648f6650b168d85e25232f9b7867f2a48600d02e9b9a4558756ad40ea3f0c85
+'Frontier.radial_relative_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_relative_rms' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialAverage.lean f3c734cefd01169ad219ead63d91883dec47ed191a80d96ea17ce5bd909e224b
+'Frontier.radial_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialCircle.lean c43af01c281021607a5e5927236841a85ca6379c51ea7c2ae8052a576470ee31
+'Frontier.radial_circle_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_circle_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_circle_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialDecay.lean 093ad1e0cc8d739343f6450d0267f738baab81af3f33b0e8a9d51ac70bf6e772
+'Frontier.radialLambda_X_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radialLambda_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialArcsine.lean 9fe62da13e4afd8158517153af0abd944801972cb36f1e5393ccd492ab811724
+'Frontier.radial_arc_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_arc_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_arc_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_arc_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_arc_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialFinal.lean 7ae18efcbbe740d6a0ea17c6a6e17f454d44ea5d40d20811cc4dee1c6576b16e
+'Frontier.radial_lp_of_slits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_finite_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_positive_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialBlocks.lean 6003b98e94ba2e4ee029b08d572e1301b7c5095cbd942fcc4ffa548fd93b156d
+'Frontier.radial_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialCheb.lean 001958a297f707d55089cf5b1948a6669628ba185f840ed038cd5fcc213ab2ba
+'Frontier.radial_scale_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_cheb_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialTruncate.lean cb47b2543b175ef0eaec96648cc97d9023266ecd7be63c9a827c0f272e019d2c
+'Frontier.radial_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialPreserve.lean afef8f53dc485c705d17392ee171d931fc37e4562ef783ff2f53783119b366d5
+'Frontier.radial_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialBridge.lean 1312b532293bf7b7f12bf8c8030e1ef953d45f2f61ce1a0afb781e09e63e2225
+'Frontier.radial_integral_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_from_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialPair.lean 7187c607b2c050252a98c9d87bceafb01001cf79b24476a46f1a1fd562d647fd
+'Frontier.radial_pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialScale.lean 4d3dcdea0a6359feec32093ea47a5c3806a578e520242551b6a6e32290f30dc9
+'Frontier.radial_scale_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_scale_pow_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSize.lean 4889083b6c51696afe3252794d0b97995864267b7fa3291f0a807963acbd44a6
+'Frontier.radial_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_raw_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialFinite.lean 5775877ba06fe92684588759dc6d7a8d952c1c93ac70397dd0ebcaf669bfdd50
+'Frontier.radial_finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_finite_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialAbsolute.lean 1e5d537b7bd66817c9901f5eae4924b07f04fef4cefd391dbb5fa4ac5d48f93e
+'Frontier.radial_unit_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_lp_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialLocalDegree.lean fc4a8f7daa4d97be502bd7d60a2d99588967f0a6dfb5b04dfe5bc4a401f21953
+'Frontier.radial_local_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialEnvelope.lean f8c195a710859ef3892d62a7b9cd5aabc2bfedcf59be96d4110cd31871e4add8
+'Frontier.radial_envelope_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_envelope_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialList.lean d5aec9507a17c8b7ea349e4a9c5cadb11e94134be155a3d53176ab0c54c20756
+'Frontier.radial_small_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_list_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_list_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_list_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowPower.lean 2bb8581a33ee9b2e6561a6d289ccee2b530fa6c939d4257b0dada9255ff21ff8
+'Frontier.radial_window_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowMean.lean ff54d7e2d4d4fde61442edcabec44f2da1b974445a77a9c277a2f48f949dbb2f
+'Frontier.radial_quadratic_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindow.lean 828dcebc0e7dbeb5a3b8ee2dcf6f7341e54cfd31a2e2c7488acbdaf4c2870309
+'Frontier.radial_window_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowTransfer.lean 2c9069dc3264d33e16ab190afeea9496bb0e9f9feca9da1ff5f4d24015af988e
+'Frontier.radial_window_transfer_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialExterior.lean 80886ad2bd3f207621704a71b8c412c47965fe2858ebe46b9076aee2dd0bc9ef
+'Frontier.radial_exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowLimits.lean 27819e4fc3d22a9a3ad31d44961dee4b8831357759331b9415c8d5a0fb139373
+'Frontier.radial_window_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpSlit.lean 864169b0ea127c2b5c19eea35272bbd808781d11265d47868514b2bd5bad7594
+'Frontier.sharp_slit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialTheorem.lean c0dc4cbb106a4cd826675eaab792a9428111aa86c59eaa03e73413c9f91f2e3b
+'Frontier.radial_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialAllScales.lean 47c02a71a5ba41f3d8d7dcf3abff06c7360b65c4e4f2aae89f11cded5f3bc7cf
+'Frontier.radial_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialPairUnit.lean 7e4df3a981279a5be0315ba7624c297bc85abcd7ec4f07d4a4ffa8b5c1660fcb
+'Frontier.radial_pair_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWeighted.lean b69723b997aede136cce3aacb42124c65aa317604067aa1bad9e8ac5706065ea
+'Frontier.radial_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radialLp_of_large_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radialLp_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialBertrand.lean 6666711aed61ab7218b18762d8129c917e3b7c07b1998e55dad6a963a3dadc0e
+'Frontier.radial_arch_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_bertrand_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_bertrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowUnit.lean 02b5e7f7bd72bc944aeea91c9b06a7b920928ff927106646d5d582383a9dba63
+'Frontier.radial_window_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialLehmer.lean 58a41c506f286197b14ae6227078fbdf1b61514bbda1caa412a060f94d096afd
+'Frontier.radial_lehmer_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_lehmer_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialBertrandMinimum.lean c5ff537ef207b3328c3067b74dd70fc6c907b3f487204564bedea3c03dde2c8b
+'Frontier.bertrand_vector_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.bertrand_lengths_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.bertrand_length_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_bertrand_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiliMiner.lean be90477370cdf924728b4e15d6c78d1848604998c35c82ae7bf0accd618a22f9
+'Frontier.fili_miner_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.fili_miner_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowPlace.lean aa902997f066b0f6973b7a6be45e6bb69f99077023a38ef9fc4c6fb1c1f7848c
+'Frontier.window_lp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.window_arch_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.window_nonunit_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.window_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.window_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairedFili.lean 012818913f90efcb61024cd30495eca532b1fc55e0b5740c80c7a1d44756a6a5
+'Frontier.paired_radial_unit_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.paired_radial_unit_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.paired_fili_miner_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.paired_fili_miner_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialEnvelopeUnit.lean 69fb17186d2f5ae01b82d315a486d6b9abe8b638a2975bfc4d1d7cd30b463bfc
+'Frontier.radial_unit_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialJointLimit.lean 27886063064fd5edbeea2900e2f195db68333977163302f93733bf6199c21347
+'Frontier.radial_joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_joint_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_joint_square_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_joint_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowFinite.lean 72246aefea67e234e4a998cfa09869b8f73aba9ca46b94e587106e02402b6e89
+'Frontier.radial_window_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_unit_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowPhi.lean b55f47ab8eea5eb14de5ecd87429513b230e4744e38915dbd657604b0d0cf7f6
+'Frontier.radial_phi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_phi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowBound.lean 1a0ae2984c09f376bb0437dfdca130288f74e350accdf221cd577bba5ded2c53
+'Frontier.radial_window_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpProfile.lean cfde87e43c96189b52a7fcaeb36d30e756a0bad36652f7d9c7185d01223280ea
+'Frontier.radial_sharp_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiliMinerWindow.lean 668f1db7fc39ac7e0b3fa124c7d05d11bf583abc6136c6e4ab63fa9be66c7a63
+'Frontier.fili_miner_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpEstimate.lean 77143ea9615bd72a72e0c59bb5884bfa2787ebf314f2307951b3df0e771c4ac0
+'Frontier.sharp_pair_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpLimit.lean 03471676bfe9784625bfcca07a2a40dec11f04a8e15002a721b24fa9208200a2
+'Frontier.radial_sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_limit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_dim_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_dim_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_vector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_vector_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_vector_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpLower.lean 2ed01b7e0d4c160bcffc0aa46944f75f47b758acda05f2a06a68f3d95de29187
+'Frontier.radial_sharp_lower_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialWindowCritical.lean e090a36a4c1bb532bb0c26b3d3a8e0b9dfdefb445447d55cde824a31f0e1c9bf
+'Frontier.paired_radius_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.phi_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.fili_miner_window_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpDilation.lean 8a80bf22a21a93f42317001522873637c4d7ecd7aab2a67e6c058b553a59421b
+'Frontier.sharp_den_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.sharp_den_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialSharpAdmissible.lean 7ae0c6f96831e3a8ed3cedb254b504021547855517acf11d41733cba58dd5cc6
+'Frontier.sharp_pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.sharp_both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_window_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialLogDescent.lean 7d96afeaaa9d22bdd74df442e807d4bff6e4ba2c11edf95bec1c0d9ec0a914cf
+'Frontier.radial_log_slit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_log_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_log_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.radial_unit_log_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replay.lean 1d784617ba00bca08355ddfdd12002185bc84d433215d8685cb15615711e24e5
+Excluded compiler helper _private.RadialCheb.0.Frontier.chRec._unsafe_rec
+Replaying 540 declaration names from 62 modules
+PASS: project declarations replayed over external imports
+PASS 62 modules. All sources compiled in an empty build directory.

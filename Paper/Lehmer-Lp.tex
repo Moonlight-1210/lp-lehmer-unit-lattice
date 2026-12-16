@@ -1,0 +1,887 @@
+% Self-contained source. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=29mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\renewcommand{\slshape}{\itshape}
+\newcommand*{\AuthorName}{Zichen Huang}
+\newcommand*{\AuthorAffiliation}{Beijing Jiaotong University, No.~3 Shangyuancun, Haidian District, Beijing 100044, China}
+\newcommand*{\AuthorEmail}{26531481@bjtu.edu.cn}
+\hypersetup{pdftitle={The Lp Lehmer problem and the first minimum of the unit lattice},
+  pdfauthor={\AuthorName},pdfsubject={Algebraic number theory},
+  pdfkeywords={Lehmer's problem, algebraic units, logarithmic heights, unit lattices, Hankel determinants}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{cor}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\barQ}{\overline{\Q}}
+\newcommand{\tin}{\mu_\infty}
+\newcommand{\slt}{\mathcal S}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\widowpenalty=7000
+\clubpenalty=7000
+\displaywidowpenalty=6000
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\Large\bfseries The $L^p$ Lehmer problem and\\[3pt]
+the first minimum of the unit lattice\par}
+\vspace{0.75em}
+{\large\AuthorName\par}
+\smallskip
+{\small\AuthorAffiliation\par}
+{\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\par}
+\end{center}
+
+\begin{abstract}
+Let $\alpha$ be an algebraic unit of degree $d$ and infinite order.
+We prove that
+$d\sum_\sigma\log^2|\sigma(\alpha)|>2/(3+\sqrt2)^2$,
+where $\sigma$ runs over all embeddings of $\Q(\alpha)$ into $\C$.
+This answers Bertrand's question on the first Euclidean minimum
+of the logarithmic unit lattice. It also settles
+the $L^p$ Lehmer problem of Fili and Miner for $2\le p\le\infty$.
+The proof estimates the radial slits arising from Dimitrov's power
+series individually and pairs the estimates for $\alpha$ and
+$\alpha^{-1}$. For $p=2-c/\log d$ we determine the best asymptotic
+lower bound that follows from these two inequalities alone. The
+bound at $p=2$ persists for $0\le c\le 2\log((6+2\sqrt2)/5)$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11G50. Secondary 11R04, 11R27.\\
+\textit{Keywords.} Lehmer's problem, logarithmic heights, unit lattices, Hankel determinants.
+
+\section{Introduction}\label{sec:intro}
+
+How close can all the conjugates of an algebraic unit come to
+the unit circle? Let $\alpha$ be a unit of degree $d$ and infinite
+order, with conjugates $\alpha_1,\ldots,\alpha_d$. Put
+$t_i=\log|\alpha_i|$. The product formula gives $\sum_i t_i=0$.
+Three ways of measuring the departure from the circle are related by
+\[
+ \sum_i|t_i|\ \le\ \left(d\sum_i t_i^2\right)^{1/2}
+ \ \le\ d\max_i|t_i|.
+\]
+The first quantity is twice the logarithmic Mahler measure.
+Lehmer's problem asks whether it is bounded away from zero.
+At the other end, Dimitrov's proof of the Schinzel--Zassenhaus
+conjecture~\cite{D} gives a positive absolute lower bound for $d\max_i t_i$.
+
+Why should the middle quantity have a positive lower bound?
+For the real vector $(1/d,-1/d,0,\ldots,0)$ the sum of the
+coordinates is zero and $d\max_i t_i=1$, yet $d\sum_i t_i^2=2/d$.
+We show that the arithmetic of conjugates rules out such behaviour.
+
+To state the result for arbitrary nonzero algebraic numbers we use
+the heights of Fili and Miner~\cite[Conjecture~1]{FM}.
+Let $K=\Q(\alpha)$, $d=[K:\Q]$, and let $M_K$ be the set of places
+of $K$. For $v\in M_K$ above $w\in M_\Q$, normalise $|\cdot|_v$
+to extend the standard absolute value at $w$, and write
+$d_v=[K_v:\Q_w]$. Set
+\[
+ m_p(\alpha)=d\left(\frac{1}{d}\sum_{v\in M_K}d_v
+       \big|\log|\alpha|_v\big|^p\right)^{1/p}\quad(1\le p<\infty),
+ \qquad
+ m_\infty(\alpha)=d\sup_{v\in M_K}\big|\log|\alpha|_v\big|.
+\]
+For a unit the three quantities above are $m_1,m_2,m_\infty$,
+respectively. Write $\tin$ for the roots of unity.
+
+\begin{thm}\label{th:absolute}
+If $\alpha\in\barQ^\times\setminus\tin$, then for $2\le p\le\infty$
+one has
+\begin{equation}\label{eq:main}
+ m_p(\alpha)\ \ge\ c_*:=\frac{\sqrt2}{3+\sqrt2}.
+\end{equation}
+In particular, for a non-torsion algebraic unit with conjugates
+$\alpha_1,\ldots,\alpha_d$ one has
+\begin{equation}\label{eq:sum}
+ d\sum_{i=1}^d\big(\log|\alpha_i|\big)^2\ >\ c_*^2=\frac{2}{(3+\sqrt2)^2}.
+\end{equation}
+\end{thm}
+
+Fili and Miner asked whether $m_p$ has a positive lower bound
+for each fixed $p\in[1,\infty]$ off $\tin$.
+Theorem~\ref{th:absolute} answers their question for $p\ge2$.
+For another formulation at $p=2$ see~\cite[Theorem~3]{FM2}.
+
+\paragraph{The unit lattice.}
+Bertrand~\cite[pp.~204--205, 210, Problem~(iii)]{B} asked the
+same question at $p=2$ in terms of the Euclidean geometry of units.
+Let $K$ now be any number field, let $\Sigma_K$ be its set of infinite
+places, and put $\sigma_K=\#\Sigma_K$. With $d_v=1$ at a real place
+and $d_v=2$ at a complex place, write
+\[
+ \mathcal L_K(u)=(d_v\log|u|_v)_{v\in\Sigma_K},
+ \qquad u\in\mathcal O_K^\times .
+\]
+Write $V_1(K,\Sigma_K)$ for the length of a shortest nonzero vector
+of the lattice $\mathcal L_K(\mathcal O_K^\times)$. Equivalently,
+it is the least covolume of a rank-one subgroup of this lattice.
+
+\begin{cor}
+For every number field $K$ with $\sigma_K\ge2$,
+\[
+ V_1(K,\Sigma_K)\ \ge\ \frac{1}{(3+\sqrt2)\sqrt{\sigma_K}}.
+\]
+\end{cor}
+\begin{proof}
+Take a unit $u$ of infinite order and put $d=[K:\Q]$. Each
+embedding of $\Q(u)$ extends to $[K:\Q(u)]$ embeddings of $K$.
+Thus the left side of~\eqref{eq:sum} is multiplied by
+$[K:\Q(u)]^2$ when computed in $K$. In particular,
+\[
+ c_*^2<dS,\qquad
+ S=\sum_{\sigma:K\hookrightarrow\C}\log^2|\sigma u|
+  =\sum_{v\in\Sigma_K}d_v\log^2|u|_v .
+\]
+Now $S\le\|\mathcal L_K(u)\|_2^2\le2S$ and
+$\sigma_K\le d\le2\sigma_K$. It follows that $c_*^2<2\sigma_K\|\mathcal L_K(u)\|_2^2$, as required.
+\end{proof}
+
+In terms of the unit rank $r_K=\sigma_K-1$, this gives
+$V_1\ge c_*/(2\sqrt{r_K})$, as asked in
+Amoroso and David~\cite[Question~1.2(ii)]{AD}.
+Conversely, taking $K=\Q(u)$ in the same comparisons shows that
+$V_1\ge c/\sqrt{\sigma_K}$ would imply $m_2(u)\ge c/\sqrt2$.
+The use of all coordinates matters here. Kessler~\cite{K} deletes one
+coordinate and obtains a bound with a logarithmic loss.
+For the related problem of bounding exterior products of
+$S$-units see Akhtari and Vaaler~\cite[\S2]{AV}.
+
+\paragraph{The first two moments.}
+For a unit of infinite order put $L=\sum_i(t_i)_+$ and
+$B=\max_i|t_i|$, where $x_+=\max(x,0)$. Since $\sum_i t_i=0$,
+we have $\sum_i t_i^2\le 2BL$. It follows that
+\begin{equation}\label{eq:hb}
+ dBL>c_*^2/2.
+\end{equation}
+Thus $B\le C/d$ already gives $L>c_*^2/(2C)$. Any sequence
+along which $L$ tends to zero would have to satisfy $dB\to\infty$.
+In fact, Theorem~\ref{th:joint} shows that along such a sequence
+$\liminf m_2\ge1/\sqrt5$. At the other extreme, if $m_2\to c_*$,
+then $m_1\to c_*$ and the numbers $d|t_i|$ concentrate at $c_*$.
+
+\paragraph{Exponents below two.}
+For $1\le p\le2$, direct comparison of the unnormalised norms of
+$(t_i)$ gives $m_p^2\ge d^{1-2/p}m_2^2$. At $p=2-1/\log d$
+this loses a factor tending to $e^{-1/2}$ in the squared bound.
+Theorem~\ref{th:window} recovers the full constant in this example.
+More generally it gives a lower bound for $\liminf m_p^2$ whenever
+$(2-p)\log d$ has a finite nonnegative limit and $d\to\infty$.
+The question for a fixed $1\le p<2$ remains open here.
+
+\paragraph{The idea of the proof.}
+Suppose first that the $\alpha_i^2$ are distinct. Let $f$ be
+Dimitrov's integral power series~\cite{D}, defined by
+\[
+ f(X)^2=\prod_i(1-\alpha_i^2 X)(1-\alpha_i^4 X),\qquad f(0)=1.
+\]
+In the variable $z=1/X$, cut the plane along the segments from $0$
+to the $\alpha_i^2$ and $\alpha_i^4$. Only endpoints of odd multiplicity
+are branch points. Draw a disk of radius $e^{-s}$ about $0$.
+A segment which protrudes by a factor $e^x$ contributes
+$2\log\cosh(x/2)$ to our estimate. For small positive $x$ this is
+$x^2/4+O(x^4)$. This quadratic dependence is the source of the
+second moment.
+
+More precisely, put $\slt(x)=2\log\cosh(x_+/2)$. Applying the estimate
+to $\alpha$ and to $\alpha^{-1}$ gives, for each choice of sign,
+\[
+ s\le \sum_{i=1}^d\{\slt(s\pm 2t_i)+\slt(s\pm 4t_i)\}
+ \qquad(s>0).
+\]
+One sign already gives $m_2^2>1/10$. Keeping track of the segments
+inside the disk for each sign gives the larger constant
+in~\eqref{eq:sum}. Section~\ref{sec:arith} proves both inequalities
+even when two squares coincide. Section~\ref{sec:sharp} determines
+how far they take us if we impose no other arithmetic conditions
+on the vector $(t_i)$.
+
+\section*{Methodology}
+The author formulated the research direction on the $L^p$ Lehmer problem
+and unit lattice minima, guided the development of the arguments, and
+required independent formal verification of the main results.
+OpenAI Codex (model: GPT-6.2 Astra) was used to assist with exploring
+and developing the proofs in Sections~\ref{sec:intro}--\ref{sec:sharp}
+(including the paired slit inequalities, the moment bounds, the
+critical-window analysis and the extremal construction), conducting the
+literature search and reference checks, formalising the arguments in
+Lean~4, and drafting and polishing the English exposition. All
+mathematical statements, human-readable proofs and references have been
+reviewed and verified by the author, who takes full responsibility for
+the content of this paper.
+
+\paragraph{Data access.}
+The Zenodo archive \mbox{\paperdoi{10.5281/zenodo.25185433}} contains
+the preprint and the Lean proofs. It specifies the mathlib revision
+and includes build instructions and a verification log.
+The formalisation in Lean~4.33.1 follows the finite coefficient
+argument in Sections~\ref{sec:disk}--\ref{sec:arith}. It does not
+cover the alternative capacity argument. Supplementary checks of
+algebraic identities used SymPy~1.14.0.
+
+\paragraph{Conflicts of interest.}
+The author declares no conflicts of interest.
+
+\section{Monic polynomials on a disk with radial slits}\label{sec:disk}
+
+Let $R>0$, $b_1,\ldots,b_m\in\C^\times$, allowing repetitions, and set
+\[
+ E=\{|z|\le R\}\cup\bigcup_{j=1}^m[0,b_j],\quad
+ B_j=\max(R,|b_j|),\quad c_j=\frac{2R+B_j+R^2/B_j}{4},
+ \quad A=R\prod_j\frac{c_j}{R}.
+\]
+The contribution of each segment can be read off from the identity
+\[
+ \frac{c_j}{R}=\cosh^2\!\left(\frac12\log\frac{B_j}{R}\right),
+ \qquad
+ \log\frac{A}{R}=\sum_j\slt\!\left(\log\frac{|b_j|}{R}\right).
+\]
+Integrating $\tanh x<x$ for $x>0$ gives $\slt(u)\le u_+^2/4$,
+with strict inequality for $u>0$.
+
+\paragraph{A capacity proof.}
+Write $\capa$ for logarithmic capacity, with $\capa(\D)=1$.
+Let $E_j$ be the union of the disk and $[0,b_j]$. After a rotation
+the map $w\mapsto w+R^2/w$ carries the exterior of $E_j$
+conformally onto the exterior of $[-2R,B_j+R^2/B_j]$. Its derivative
+at infinity is one, and the capacity of an interval is one quarter
+of its length. Thus $\capa(E_j)=c_j$. Renggli's inequality~\cite{R}
+for compact sets $U,V$ gives
+\[
+ \capa(U\cup V)\capa(U\cap V)\le \capa(U)\capa(V).
+\]
+Adjoining the $E_j$ successively, we get $\capa(E)\le A$, since
+each intersection contains the disk.
+
+To apply this observation to a unit of infinite order with distinct
+squared conjugates, take $b_j$ to be the $\alpha_i^2$ and $\alpha_i^4$.
+By Lemma~\ref{lem:radical} the series $f$ of the introduction has
+integer coefficients and is not rational. The complement of
+$\bigcup_j[0,b_j]$ in the Riemann sphere is connected. On this
+complement $f(1/z)$ is analytic, as one sees by choosing the branch
+of each $(1-b_j/z)^{1/2}$ with value one at infinity.
+The integer series criterion of Bertrandias, in the form given
+by Dimitrov~\cite[Corollary~5, pp.~15--16]{D}, now yields
+\[
+ 1\le\capa\Big(\bigcup_j[0,b_j]\Big)\le\capa(E)\le A.
+\]
+Taking $R=e^{-s}$ proves the slit inequality of the introduction.
+
+Habegger~\cite[Theorem~1.4]{H} bounds the capacity of a disk with
+radial segments subject to a common outer radius. Pritsker~\cite{Pr}
+uses the symmetry of reciprocal algebraic integers with no conjugate
+on the unit circle to bound the largest modulus. For the product
+of the outer radii of a general star of segments, see van Ittersum,
+Ringeling and Zudilin~\cite[Question~1 and \S4]{IRZ}.
+
+\paragraph{A finite polynomial estimate.}
+We give a second proof that $A\ge1$ whenever the square root of
+$\prod_j(1-b_jX)$ with constant term one is a nonrational series
+with integer coefficients. Readers who use the capacity argument
+may pass directly to Section~\ref{sec:arith}. We first construct
+a monic polynomial small on $E$. In Section~\ref{sec:hankel} we use
+its powers to estimate Hankel determinants.
+
+\begin{lem}\label{lem:exterior}
+For each $n\ge1$ there is a monic polynomial $P$ of degree $n$ with
+\[
+ \sup_E|P|\le (2mn+1)2^m A^n .
+\]
+Consequently for every $a>A$ one can choose $n$ and $P$ with
+$\sup_E |P|<a^n$.
+\end{lem}
+
+\begin{proof}
+First consider a single segment. Suppress the index $j$ and set $v=b/|b|$,
+$w=\bar v z$. On $|z|=R$ and on the protruding part of $[0,b]$
+the quantity $J=w+R^2/w$ lies in the interval
+$[-2R,B+R^2/B]$. Its midpoint is denoted by $\gamma$ and its
+half-length is $2c$. With $T_n(\cos\theta)=\cos(n\theta)$ set
+\[
+ F(z)=2(vc)^nz^n T_n\!\left(\frac{J-\gamma}{2c}\right).
+\]
+The factor $z^n$ clears all negative powers. The leading coefficient
+of $T_n$ is $2^{n-1}$, so $F$ is monic of degree $2n$. Thus
+\[
+ |F(z)|\le 2c^n|z|^n\quad
+   (|z|=R\ \text{or}\ z\in[0,b],\ |z|\ge R).
+\]
+On the whole exterior $|z|\ge R$ we also have
+$|F(z)|\le2(c/R)^n|z|^{2n}$ by applying the maximum principle
+to $F(z)/z^{2n}$ with the point at infinity included.
+
+We now combine the single-segment polynomials. Put $D=2mn$, $H(z)=z^n\prod_jF_j(z)$ and $M=2^mA^n$.
+For $z\in E$ with $|z|\ge R$ one has $|H(z)|\le M|z|^D$.
+Indeed, on the $j$th segment the sharper bound for $F_j$ cancels
+the extra factor $(|z|/R)^n$ from the exterior estimates.
+On the circle the exterior estimates alone suffice. Write $H=z^D P+U$ with
+$\deg U<D$ (take $U=0$ when $D=0$). For $0\le k<D$ we have
+$[z^k]U=[z^k]H$. Cauchy's coefficient bound for $H$ on
+$|z|=R$ gives $|[z^k]U|\le MR^{D-k}$.
+Hence $|U(z)|\le DM|z|^D$ throughout $|z|\ge R$.
+It follows that $|P|\le(D+1)M$ on the protruding rays and
+on the circle, hence also in the disk. The last claim follows
+by letting $n$ grow with the configuration fixed.
+\end{proof}
+
+\section{From finite moments to Hankel determinants}\label{sec:hankel}
+
+For a formal series $g=\sum_{j\ge0}g_j X^j$ define linear
+functionals on $\C[X]$ by
+\[
+ L_g(X^k)=g_k,\qquad \Lambda_g(X^k)=g_{k+1}.
+\]
+Thus $\Lambda_g(U)=L_g(XU)$.
+
+\begin{lem}\label{lem:poles}
+Fix a polynomial $B$, a nonnegative integer $m$ and a bounded
+set $E\subset\C$ containing $0$. Suppose $P$ is a polynomial
+with $\sup_E|P|\le r<q$. For each fixed polynomial $U$ there is
+a constant $C$ such that, uniformly for $x_1,\ldots,x_m\in E$,
+\[
+ |L_g(P^k U)|\le Cq^k\quad(k\ge0),\qquad
+ g(X)=\frac{B(X)}{\prod_{j=1}^m(1-x_jX)} .
+\]
+The same conclusion holds for $\Lambda_g$.
+\end{lem}
+\begin{proof}
+For $m=0$, on a small circle around zero $|P|$ is at most $q$.
+Cauchy's bound for the first $\deg B+1$ coefficients of $P^k U$
+suffices. Equivalently one can induct on the degree of $B$ using
+$L_B(XV)=L_{(B-B(0))/X}(V)$.
+
+For $m>0$ put $x=x_m$ and $g'=(1-xX)g$. Then
+$L_g((X-x)V)=L_{g'}(XV)$, including when $x=0$.
+Write $P(X)=P(x)+(X-x)Q_x(X)$. Since $E$ is bounded, the coefficients
+of the polynomials $Q_x$ are uniformly bounded and their degrees
+are bounded. Induction on $m$ applied to a fixed finite list of
+monomials times $XU$ gives
+\[
+ |L_g(P^{k+1}U)|\le r |L_g(P^kU)|+C_1q^k .
+\]
+The initial value is uniformly bounded by expansion of the first
+$\deg U+1$ coefficients of $g$. Taking $C$ at least this bound
+and at least $C_1/(q-r)$ proves the claim. Replace $U$ by $XU$
+to obtain the assertion for $\Lambda_g$.
+\end{proof}
+
+\begin{lem}\label{lem:average}
+Put $B(X)=\prod_j(1-b_jX)$ and let $f^2=B$ with $f(0)=1$.
+For every $N\ge0$ the coefficients of $f$ through order $N$
+are the corresponding coefficients of a finite equal-weight
+average of the series $g$ of Lemma~\ref{lem:poles}, with this
+same $B$ and with all $x_j$ in the union of the segments $[0,b_i]$.
+\end{lem}
+\begin{proof}
+Let $\zeta$ have order $h=2N+1$ and
+$t_s=(2+\zeta^s+\zeta^{-s})/4\in[0,1]$, $0\le s<h$. For $k\le N$,
+\[
+ \frac1h\sum_{s=0}^{h-1}t_s^k
+ =4^{-k}\binom{2k}{k}=[X^k](1-X)^{-1/2}.
+\]
+Indeed the Laurent polynomial $4^{-k}Y^{-k}(1+Y)^{2k}$ has only
+the exponent zero divisible by $h$. Substitute $b_j X$ for $X$
+and take independent averages of $(1-t_s b_j X)^{-1}$ over
+all $j$. The product agrees through order $N$ with $1/f$.
+Multiplication by $B$ finishes the proof.
+\end{proof}
+
+\begin{lem}[Integer series test]\label{lem:hankel}
+In the notation of Lemma~\ref{lem:average}, if $f\in\Z[[X]]$
+is not rational then $A\ge1$ for every $R>0$.
+\end{lem}
+\begin{proof}
+Fix $a>A$. Choose a monic $P$ of degree $n\ge1$ with
+$\sup_E|P|<a^n$ by Lemma~\ref{lem:exterior}.
+For every fixed $U$, Lemmas~\ref{lem:poles} and~\ref{lem:average}
+give $|\Lambda_f(P^k U)|\le C_U a^{nk}$. The quadrature order
+can depend on $k$, since the constant is uniform over all pole
+locations. Order $1+\deg(P^k U)$ suffices for each nonzero test.
+
+Define monic polynomials $Q_{hn+r}=P^hX^r$ for $0\le r<n$.
+Taking $U=X^{r+s}$ for the finitely many pairs of remainders
+and $C=\max_{0\le r,s<n} C_{X^{r+s}}a^{-r-s}$ gives
+\[
+ |\Lambda_f(Q_iQ_j)|\le C a^{i+j}\qquad(i,j\ge0).
+\]
+Let $H_N=\det(f_{i+j+1})_{0\le i,j<N}$. Replacing the monomials
+by $Q_i$ in both rows and columns leaves the determinant unchanged,
+since both changes of basis are unitriangular. Expansion gives
+\[
+ |H_N|\le N!\,C^N a^{N(N-1)} .
+\]
+If $A<1$, choose $a<1$. The last bound tends to zero. Since
+$H_N$ is an integer, it vanishes for all large $N$.
+
+It remains to extract a recurrence from the vanishing determinants.
+Let $m$ be the largest index with $H_m\ne0$, where $H_0=1$, and
+write $\Lambda=\Lambda_f$. Since $H_m\ne0$, there is a unique monic
+polynomial $q$ of degree $m$ with $\Lambda(qX^j)=0$ for $0\le j<m$.
+Suppose $k\ge m$ is the first index with $\Lambda(qX^k)\ne0$.
+In degree at most $k$, use the basis
+\[
+ 1,X,\ldots,X^{m-1},\ q,Xq,\ldots,X^{k-m}q
+\]
+for the form $(u,v)\mapsto\Lambda(uv)$, omitting the first block
+when $m=0$. The two blocks are orthogonal by minimality of $k$.
+The second block is zero before its anti-diagonal and has the common
+nonzero entry $\Lambda(qX^k)$ on that anti-diagonal. This contradicts
+$H_{k+1}=0$. Thus $\Lambda(qX^j)=0$ for every $j\ge0$, giving a
+linear recurrence. In fact
+$X^mq(X^{-1})(f(X)-f_0)/X$ is a polynomial of degree less than
+$m$ (zero if $m=0$). Thus $f$ is rational.
+\end{proof}
+
+\section{The integral power series and descent}\label{sec:arith}
+
+For $\alpha\ne0$ integral in a number field $K$ of degree $d$ write
+\[
+ P_j(X)=\prod_{\sigma:K\hookrightarrow\C}(1-(\sigma\alpha)^j X)
+ \qquad(j\ge1).
+\]
+Here embeddings are always counted separately, even when they agree
+on $\alpha$. The polynomials $P_j$ have integer coefficients, as one
+sees from multiplication by $\alpha^j$ on an integral basis. We use
+Dimitrov's square-root construction~\cite[Proposition~2.2 and Lemma~2.3]{D}.
+
+\begin{lem}\label{lem:radical}
+There is $f\in1+X\Z[[X]]$ with $f^2=P_2P_4$.
+If the $(\sigma\alpha)^2$ are distinct and $\alpha\notin\tin$,
+then $f$ is not rational.
+\end{lem}
+\begin{proof}
+For $D\in\Z[X]$ define $T(D)$ by
+$T(D)(X^2)=D(X)D(-X)$. Then $T(P_j)=P_{2j}$ and $T(D)\equiv D$
+modulo two. Moreover
+\begin{align*}
+ (T(D+2H)-T(D))(X^2)
+ &=2(D(X)H(-X)+H(X)D(-X))\\
+ &\hspace{8mm}+4H(X)H(-X).
+\end{align*}
+The expression in parentheses vanishes modulo two. Since
+$P_2\equiv P_1\pmod2$, take $D=P_1$ and $H=(P_2-P_1)/2$.
+Then $P_4=T(P_2)\equiv T(P_1)=P_2\pmod4$. Write
+$V=(P_4-P_2)/(4P_2)\in X\Z[[X]]$. The series $C=1+XC^2$
+is defined recursively over $\Z$. Then
+$f=P_2(1+2VC(-V))$ has the required square.
+
+If every squared conjugate occurred among the fourth powers, the
+two lists would agree up to permutation, since the first list has
+$d$ distinct elements. Squaring would permute this finite set of nonzero
+squares. In particular $(\alpha^2)^{2^k}=\alpha^2$ for some
+$k>0$, contrary to the non-torsion hypothesis. Hence $P_2P_4$ has a simple zero. A rational square
+cannot have a zero of odd order.
+\end{proof}
+
+\paragraph{Descent for the slit inequalities.}
+We now prove the two inequalities of the introduction for every
+unit $\alpha$ of infinite order in $K$, with
+$t_i=\log|\sigma_i\alpha|$ for the $d$ embeddings of $K$.
+Replacing $\alpha$ by $\alpha^{-1}$ changes the sign of every $t_i$,
+so it suffices to prove the assertion for the plus sign.
+
+We argue by induction on $d$. If the $(\sigma_i\alpha)^2$ are
+distinct, apply Lemmas~\ref{lem:radical} and~\ref{lem:hankel}
+with the $2d$ endpoints $(\sigma_i\alpha)^2,(\sigma_i\alpha)^4$
+and $R=e^{-s}$. The capacity argument in Section~\ref{sec:disk}
+gives the same conclusion. In either case $A\ge1$, and taking
+logarithms gives the desired inequality.
+
+Otherwise put $F=\Q(\alpha^2)$ and $h=[K:F]$. Since two embeddings
+agree on $F$, we have $h\ge2$. Passing to $\alpha^2$ doubles the logarithms. We use the bound
+\[
+ \slt(2x)\le4\slt(x)\qquad(x\in\R).
+\]
+Indeed $\cosh(2u)=2\cosh^2u-1\le\cosh^4u$. Apply induction to the
+unit $\alpha^2$ of infinite order in $F$ at scale $2s$. Each embedding
+of $F$ occurs $h$ times by restriction from $K$, so
+\[
+ 2s\le\frac1h\sum_i\sum_{k\in\{2,4\}}\slt(2(s+kt_i))
+ \le\frac4h\sum_i\sum_{k\in\{2,4\}}\slt(s+kt_i).
+\]
+Since $4/h\le2$, this completes the induction.
+
+For $s>0$ at least one argument of $\slt$ must be positive.
+The quadratic estimate of Section~\ref{sec:disk} therefore gives
+\begin{align}
+ 4s &< \sum_{i=1}^d\big((s+2t_i)_+^2+(s+4t_i)_+^2\big)
+ \label{eq:slit}\\
+ &\le 2ds^2+12s\sum_i t_i+20\sum_i t_i^2. \notag
+\end{align}
+The same holds with $-t_i$ in place of $t_i$. Since $\sum_i t_i=0$,
+taking $s=1/d$ gives $d\sum_i t_i^2>1/10$.
+We obtain a better bound by adding the two signs in the first
+line of~\eqref{eq:slit} before discarding the positive parts.
+
+\section{Joint first and second moment bounds}\label{sec:joint}
+
+Write $U=\sum_i|t_i|$ and $V=(d\sum_i t_i^2)^{1/2}$, so $U=m_1$
+and $V=m_2$ for units in the field they generate.
+
+\begin{thm}\label{th:joint}
+For a non-torsion algebraic unit we have
+\begin{align}
+ 1 &< \sqrt{6+4z^2}\,V+(1-z)U &&(0\le z\le1),\label{eq:env1}\\
+ 1 &< \sqrt{5+8z^2}\,V+(3/2-2z)U &&(0\le z\le1/2).\label{eq:env2}
+\end{align}
+In particular, as $U\to0$ one has $\liminf V\ge1/\sqrt5$.
+If $V\to c_*$ then $U\to c_*$ as well, and
+\[
+ \frac1d\sum_i(d|t_i|-c_*)^2\longrightarrow0.
+\]
+\end{thm}
+\begin{proof}
+The loss in the second line of~\eqref{eq:slit} occurs when
+$s+kt_i$ or $s-kt_i$ is negative. We keep a free parameter in the
+bound for each pair of terms, so that we can trade a multiple of
+the second moment for a multiple of the first.
+For $x\ge0$, $s>0$ and $0\le z\le1$,
+\begin{equation}\label{eq:major}
+ (s+x)_+^2+(s-x)_+^2
+ \le 2s^2+2(1-z)sx+(1+z^2)x^2 .
+\end{equation}
+For $x\ge s$ the difference is $(s-zx)^2$. For $x\le s$ it is
+$(1-z)x(2s-(1+z)x)\ge0$. Apply \eqref{eq:major} to
+$x=4|t_i|$ with parameter $z$, and to $x=2|t_i|$ with parameter
+$1$ for~\eqref{eq:env1} and $2z$ for~\eqref{eq:env2}.
+In each case write the proposed upper bound for $1$ as $aV+bU$.
+Adding the two slit inequalities gives
+\[
+ 8s<4ds^2+8bsU+4a^2V^2/d .
+\]
+We have $V>0$ by Section~\ref{sec:arith}. The choice $s=aV/d$
+makes the two quadratic terms equal and gives $1<aV+bU$.
+Taking $z=0$ in~\eqref{eq:env2} proves the assertion as $U\to0$.
+
+To see where the constant $c_*$ comes from, use $U\le V$ in
+\eqref{eq:env1}. The coefficient $\sqrt{6+4z^2}+1-z$ of $V$ has
+its minimum $1+3/\sqrt2=1/c_*$ at $z=1/\sqrt2$.
+Keeping the difference $V-U$ at this value of $z$ gives
+\[
+ 0\le (1-1/\sqrt2)(V-U)< V/c_*-1.
+\]
+Hence $V>c_*$, and if $V\to c_*$ then $U\to c_*$.
+The mean square in the statement is $V^2-2c_*U+c_*^2$, which then
+tends to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:absolute}]
+For a unit, take $K=\Q(\alpha)$. The inequality $V>c_*$ just proved
+gives~\eqref{eq:sum}. The power mean inequality applied to the $d$
+numbers $|t_i|$ gives $m_p\ge m_2=V$ for $2\le p\le\infty$.
+
+For a nonunit take $K=\Q(\alpha)$ and choose a finite place $v$ over a rational
+prime $q$ with $\operatorname{ord}_v\alpha\ne0$, of ramification
+index $e$ and residue degree $f_v$. Its local degree is $e f_v$
+and $|\log|\alpha|_v|\ge(\log q)/e$. This one place gives
+\[
+ m_p(\alpha)\ge d\left(\frac{e f_v}{d}\right)^{1/p}
+            \frac{\log q}{e}\ge\log 2>c_*
+\]
+with $1/\infty=0$, since $d^{1-1/p}e^{1/p-1}f_v^{1/p}\ge1$.
+\end{proof}
+
+\section{Exponents approaching two from below}\label{sec:window}
+
+For a unit of degree $d$ write $y_i=d|t_i|$, so that
+$m_p^p=d^{-1}\sum_i y_i^p$. To see why the scale $1/\log d$
+arises, consider two entries of size $\sqrt{d/2}$. Together they
+contribute $1$ to the second moment and $(d/2)^{p/2-1}$ to the
+moment of order $p$. When $(2-p)\log d\to\ell$, the latter
+contribution tends to $\lambda=e^{-\ell/2}$. On each fixed interval
+$[0,T]$, $y^p$ converges uniformly to $y^2$ as $p\to2$.
+
+The lower bound depends on how much of the second moment can be
+carried by the large entries. Put
+\[
+ \lambda_*=\frac{5}{6+2\sqrt2},\qquad
+ \Phi(\lambda)=
+ \begin{cases}
+ \lambda/5,&0\le\lambda\le1/2,\\
+ \dfrac{4\lambda(1-6\lambda/5)}{15-14\lambda},
+        &1/2\le\lambda\le\lambda_*,\\
+ c_*^2,&\lambda_*\le\lambda\le1 .
+ \end{cases}
+\]
+
+\begin{thm}\label{th:window}
+Along any sequence of nonzero non-torsion algebraic numbers
+of degrees $d\to\infty$, let $1\le p_d\le2$ and
+$(2-p_d)\log d\to\ell\in[0,\infty)$. Then
+\[
+ \liminf m_{p_d}^2\ \ge\ \Phi(\exp(-\ell/2)).
+\]
+In particular the lower bound $c_*$ for $\liminf m_{p_d}$ persists for
+$\ell\le2\log((6+2\sqrt2)/5)=1.1370779\ldots$.
+
+\end{thm}
+
+\begin{proof}
+Nonunits give $m_{p_d}\ge\log 2$ by the finite place estimate.
+For units, large values of $y_i$ account for the possible loss
+in passing from $m_2$ to $m_{p_d}$. We estimate their contribution
+to the slit inequalities separately. Put
+\[
+ G(a,y)=\sum_{k\in\{2,4\}}\big((a+ky)^2+(a-ky)_+^2\big),\qquad a,y\ge0.
+\]
+At $s=a/d$, adding the two strict quadratic inequalities gives
+$8a<d^{-1}\sum_i G(a,y_i)$ for $a>0$. Put $T>0$ and split
+\[
+ u_d^2=d^{-1}\sum_{y_i\le T}y_i^2,\qquad
+ v_d^2=d^{-1}\sum_{y_i>T}y_i^2 ,
+\]
+taking nonnegative square roots. The function $q\mapsto G(a,\sqrt q)$
+is concave. Each summand is $2a^2+2k^2q$ before $k\sqrt q=a$
+and $a^2+2ak\sqrt q+k^2q$ thereafter, with matching slopes.
+Apply Jensen's inequality to the $d$ numbers $y_i^2$ after replacing
+those with $y_i>T$ by zero.
+For $y>T$ we have $G(a,y)-G(a,0)\le20y^2+12ay$ and $y\le y^2/T$. Thus
+\begin{equation}\label{eq:split}
+ 8a<G(a,u_d)+(20+12a/T)v_d^2 .
+\end{equation}
+
+We first solve the optimisation problem obtained by dropping
+the error term $12av_d^2/T$ from the right side of~\eqref{eq:split}.
+We shall then absorb this term by rescaling $a$. Suppose that
+$u,v\ge0$ and $8a\le G(a,u)+20v^2$ for all $a>0$. We claim that for
+$0\le\lambda\le1$ one has $u^2+\lambda v^2\ge\Phi(\lambda)$.
+Indeed for $0\le u\le c_*$ we have
+\[
+ v^2\ge D(u):=\max_{a>0}\frac{8a-G(a,u)}{20}=
+ \begin{cases}
+ 1/5-2u^2,&0\le u\le1/4,\\
+ 4(1-u)^2/15-6u^2/5,&1/4\le u\le c_* .
+ \end{cases}
+\]
+The function $a\mapsto G(a,u)$ is convex. The stationary choices
+are $a=1$ for $4u\le1$ and $a=4(1-u)/3$ for $1/4\le u\le c_*$,
+the latter lying between $2u$ and $4u$. On the first interval
+$u^2+\lambda D(u)=\lambda/5+(1-2\lambda)u^2$.
+On the second it is a strictly convex quadratic with vertex
+$4\lambda/(15-14\lambda)$. The vertex reaches $1/4$ at
+$\lambda=1/2$ and $c_*$ at $\lambda=\lambda_*$. Thus minimisers
+can be taken to be $0$, $4\lambda/(15-14\lambda)$ and $c_*$
+in the three respective regimes. The values give $\Phi(\lambda)$.
+Since $D(c_*)=0$, the assertion for $u>c_*$ is automatic.
+Taking $b=1-3v_d^2/(2T)$, we obtain the finite estimate
+\begin{equation}\label{eq:finitesplit}
+ \Phi(\lambda)b_+^2\le u_d^2+\lambda v_d^2
+                  \qquad(0\le\lambda\le1).
+\end{equation}
+For $b>0$ substitute $ba$ in \eqref{eq:split}, transfer the term
+linear in $a$ to the left and divide by $b^2$ to apply the
+optimisation to $u_d/b,v_d/b$. Otherwise it is immediate.
+
+Set $p=p_d$, $M=m_p^p$, $g=d^{(p-2)/p}$, and $T\ge1$.
+If $M\le1$, then $y_i^p\le d$, so $y_i^2\le y_i^p/g$.
+Below the cutoff we also have $y_i^2\le T^{2-p}y_i^p$.
+Hence $v_d^2\le1/g$ and $u_d^2+gv_d^2\le MT^{2-p}$.
+Together with \eqref{eq:finitesplit} these imply
+\begin{equation}\label{eq:transfer}
+ \Phi(\lambda)\left(1-\frac{3}{2Tg}\right)_+^2
+ \le MT^{2-p}+\frac{|\lambda-g|}{g}.
+\end{equation}
+This also holds if $M>1$, or for a nonunit with $M\ge1/4$,
+because $\Phi(\lambda)\le c_*^2<1/4$.
+Take $T=\exp(\sqrt{\log d})$ and $\lambda=\exp(-\ell/2)$.
+Then $p\to2$, $T\to\infty$, $T^{2-p}\to1$ and $g\to\lambda>0$.
+Subtract the last term of \eqref{eq:transfer}, divide by $T^{2-p}$
+and take the positive part. The resulting lower bound for $M$
+tends to $\Phi(\lambda)$. Raising it to the power $2/p\to1$
+gives the assertion for $m_p^2$.
+\end{proof}
+
+In the notation of the introduction, the elementary comparison of norms
+gives $\lambda c_*^2$ for the lower limit when $\lambda=e^{-\ell/2}$.
+For $0<\lambda\le1/2$ the bound in Theorem~\ref{th:window} is
+$\lambda/5$, and for $\lambda\ge\lambda_*$ it is $c_*^2$.
+
+\section{Sharpness under the two radial inequalities}\label{sec:sharp}
+
+The two logarithmic tests alone cannot improve the function
+$\Phi$ in Theorem~\ref{th:window}. To see this,
+call a real vector $(t_i)_{i=1}^d$ admissible if $\sum_i t_i=0$ and
+\[
+ s\le\sum_i\{\slt(s\pm2t_i)+\slt(s\pm4t_i)\}
+                 \qquad(s>0)
+\]
+holds for each choice of sign. For such a vector put
+$y_i=d|t_i|$ and $m_p=(d^{-1}\sum_i y_i^p)^{1/p}$.
+
+\begin{prop}\label{prop:attain}
+Under the hypotheses on $d$ and $p_d$ of Theorem~\ref{th:window},
+every sequence of admissible vectors satisfies the same lower bound
+for $\liminf m_{p_d}^2$. Conversely, for any sequence $p_{2N}\in[1,2]$ with
+$(2-p_{2N})\log(2N)\to\ell$, there are admissible vectors in
+$\R^{2N}$ for every sufficiently large $N$ with
+$m_{p_{2N}}^2\to\Phi(e^{-\ell/2})$.
+\end{prop}
+\begin{proof}
+The lower bound follows from the argument of Section~\ref{sec:window}, since
+$\slt(x)\le x_+^2/4$, strictly when $x>0$. At each scale at least
+one argument must be positive.
+For the converse, put $\lambda=e^{-\ell/2}$, choose a minimiser $u$
+from Section~\ref{sec:window} and set $v=\sqrt{D(u)}$.
+The two terms in $u^2+\lambda v^2$ suggest using many pairs of
+equal size and a single exceptional pair. We dilate all entries by
+the same factor $q$ to meet the logarithmic constraints at every
+scale. Write $d=2N$, $n=N-1$, and set
+\[
+ q=\left((n/N)^2-(1+u)/N-v/\sqrt N\right)^{-1},\qquad w=q/d .
+\]
+For all large $N$, $q>0$ and $q\to1$. Take $n$ pairs $\pm wu$
+and one pair $\pm w\sqrt N v$. Their sum is zero. Let
+$M_0=w(u+\sqrt N v)$ and let $S$ denote the sum of the slit costs
+at scale $s>0$, which is the same for either choice of sign.
+
+For $x\ge0$ one has $x^2\le(4+2x)\slt(x)$. For $x\le4$ use
+$\cosh(x/2)\ge1+x^2/8$ and $\log(1+t)\ge t/(1+t)$ for $t\ge0$.
+For $x\ge4$ use $\slt(x)\ge x-2\log 2\ge x-2$.
+Consequently
+\[
+ (4+2s+8M_0)S\ge H:=nG(s,wu)+G(s,w\sqrt N v).
+\]
+By homogeneity and $8a\le G(a,u)+20v^2$ at $a=s/w$,
+we have $H\ge8nws$, since the exceptional pair contributes
+at least $20Nw^2v^2$. Also $G(s,t)\ge2s^2$ for $t\ge0$, so
+$H\ge2Ns^2$. Averaging these bounds with weights $n/N$ and $1/N$,
+\[
+ H\ge8(n/N)nws+2s^2>(4+2s+8M_0)s ,
+\]
+where $2(n/N)nw-1-2M_0=q/N>0$ by the definition of $q$.
+This proves $S>s$ at every scale. With $p=p_{2N}$, the moment is
+\[
+ d^{-1}\sum_i y_i^p=q^p\big((1-2/d)u^p+(d/2)^{p/2-1}v^p\big)
+ \longrightarrow u^2+\lambda v^2=\Phi(\lambda).
+\]
+Here $(p/2-1)\log(d/2)\to-\ell/2$, which accounts for the
+coefficient $\lambda$ of $v^2$. Raising the moment to the power
+$2/p\to1$ preserves its limit.
+\end{proof}
+
+It remains open whether the limiting values in
+Proposition~\ref{prop:attain} can be attained by the logarithms
+of the moduli of conjugates of algebraic units.
+
+\section*{Formal verification}
+
+The table gives the principal modules in the Zenodo archive
+cited under Methodology. The formal proofs apply in any number
+field containing the element. Taking $K=\Q(\alpha)$ gives
+the absolute degree in Theorem~\ref{th:absolute}. In
+Theorem~\ref{th:window} the field may vary with the index, and the
+conclusion is expressed as an eventual lower bound with an arbitrary
+positive error.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean modules\\
+\midrule
+Theorem~\ref{th:absolute} & \texttt{RadialPairUnit}, \texttt{PairedFili}\\
+Unit lattice corollary & \texttt{RadialBertrand}, \texttt{RadialBertrandMinimum}\\
+Both slit inequalities & \texttt{RadialLogDescent}\\
+Theorem~\ref{th:joint} & \texttt{RadialEnvelopeUnit}, \texttt{RadialJointLimit}\\
+Estimate \eqref{eq:transfer} & \texttt{RadialWindowBound}\\
+Theorem~\ref{th:window} & \texttt{FiliMinerWindow}, \texttt{RadialWindowCritical}\\
+Proposition~\ref{prop:attain} & \texttt{RadialSharpLower}, \texttt{RadialSharpAdmissible}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal statements use sums over embeddings and finite places.
+We record here the identification with the normalisation
+of~\cite{FM}. A complex place contributes two embeddings.
+At a place above a prime $q$, the logarithm of the finite absolute
+value in mathlib is $-f_v\operatorname{ord}_v(\alpha)\log q$.
+Dividing by $e_vf_v$ gives the logarithm used in
+Section~\ref{sec:intro}, and the corresponding summand has weight
+$e_vf_v$. For the unit lattice, the formal statement bounds the
+infimum of the lengths of nonzero logarithmic vectors and proves
+that this set is nonempty for $\sigma_K\ge2$.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+
+\bibitem{AV}
+S. Akhtari and J. D. Vaaler,
+\emph{A bound for the exterior product of $S$-units},
+Algebra Number Theory \textbf{18} (2024), no.~9, 1589--1617.
+\paperdoi{10.2140/ant.2024.18.1589}.
+
+\bibitem{AD}
+F. Amoroso and S. David,
+\emph{Covolumes, unit\'es, r\'egulateur\,: conjectures de D. Bertrand
+et F. Rodriguez-Villegas},
+Ann. Math. Qu\'ebec \textbf{45} (2021), 1--18.
+\paperdoi{10.1007/s40316-019-00128-z}.
+
+\bibitem{B}
+D. Bertrand,
+\emph{Duality on tori and multiplicative dependence relations},
+J. Austral. Math. Soc. Ser. A \textbf{62} (1997), 198--216.
+\paperdoi{10.1017/S1446788700000768}.
+
+\bibitem{D}
+V. Dimitrov,
+\emph{A proof of the Schinzel--Zassenhaus conjecture on polynomials},
+\href{https://arxiv.org/abs/1912.12545v1}{arXiv:1912.12545v1} (2019).
+To appear in Ann. of Math. as
+\href{https://annals.math.princeton.edu/articles/22975}{\emph{The Schinzel--Zassenhaus conjecture}}.
+Numbering and page references are to the preprint.
+
+\bibitem{FM2}
+P. Fili and Z. Miner,
+\emph{Norms extremal with respect to the Mahler measure},
+J. Number Theory \textbf{132} (2012), 275--300.
+\paperdoi{10.1016/j.jnt.2011.07.006}.
+
+\bibitem{FM}
+P. Fili and Z. Miner,
+\emph{Orthogonal decomposition of the space of algebraic numbers
+and Lehmer's problem}, J. Number Theory \textbf{133} (2013), 3941--3981.
+\paperdoi{10.1016/j.jnt.2013.05.004}.
+
+\bibitem{H}
+P. Habegger,
+\href{https://www.rivmat.unipr.it/vols/2022-13-1/07-habegger.html}{\emph{Separating roots of polynomials and the transfinite diameter}},
+Riv. Mat. Univ. Parma \textbf{13} (2022), no.~1, 111--136.
+
+\bibitem{IRZ}
+J.-W. M. van Ittersum, B. Ringeling and W. Zudilin,
+\emph{Hedgehogs in Lehmer's problem},
+Bull. Aust. Math. Soc. \textbf{105} (2022), 236--242.
+\paperdoi{10.1017/S0004972721000654}.
+
+\bibitem{K}
+V. Kessler,
+\href{https://www.numdam.org/item/JTNB_1991__3_2_377_0/}{\emph{On the minimum of the unit lattice}},
+S\'em. Th\'eor. Nombres Bordeaux (2) \textbf{3} (1991), 377--380.
+
+\bibitem{Pr}
+I. E. Pritsker,
+\emph{House of algebraic integers symmetric about the unit circle},
+J. Number Theory \textbf{236} (2022), 388--403.
+\paperdoi{10.1016/j.jnt.2021.07.026}.
+
+\bibitem{R}
+H. Renggli,
+\emph{An inequality for logarithmic capacities},
+Pacific J. Math. \textbf{11} (1961), 313--314.
+\paperdoi{10.2140/pjm.1961.11.313}.
+\end{thebibliography}
+\end{document}

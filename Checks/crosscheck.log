@@ -1,0 +1,10 @@
+SymPy 1.14.0
+P2, P4, and the even-multiplicity branch example checked
+Ramified and inert test cases checked for p=1,2,3,4
+Paired estimates, optimizer, transitions and all-scale slack checked
+c_* 0.3203772410170407
+c_*^2 0.1026415765616910
+lambda_* 0.5663522991524661
+ell_* 1.137077915494351
+relative gain in c 0.01312179209456850
+PASS 32 symbolic equalities plus gcd check

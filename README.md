@@ -52,3 +52,7 @@ To typeset the paper from the archive root, run
     tectonic Lehmer-Lp.tex
 
 The bibliography is included in the TeX file. Rebuilding the PDF may change its hash.
+
+## Copyright
+
+Copyright © 2026 Zichen Huang. All rights reserved. This repository is made publicly available for academic reading, peer review, and independent verification only. No open-source license is granted for redistribution, modification, or commercial use without prior written permission from the author (except where an archival release on Zenodo explicitly specifies a separate license for that archived version).

@@ -2,6 +2,8 @@
 
 Zichen Huang, Beijing Jiaotong University
 
+- **Preprint (Zenodo, v2)**: [doi:10.5281/zenodo.25188440](https://doi.org/10.5281/zenodo.25188440) (all versions: [doi:10.5281/zenodo.25185433](https://doi.org/10.5281/zenodo.25185433)) · [PDF](Paper/Lehmer-Lp.pdf) · [LaTeX source](Paper/Lehmer-Lp.tex)
+
 The manuscript and its self-contained LaTeX source are in `Paper/`. The Lean development uses the finite coefficient argument in Sections 2–4. The alternative argument with logarithmic capacity is given in the manuscript. Section 7 establishes sharpness for real vectors satisfying the two inequalities. Attainment by algebraic units remains open.
 
 ## Verification
